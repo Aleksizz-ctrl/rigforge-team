@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RigForge: plan your PC build</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <strong class="logo">RigForge</strong>
+    <h1>Pick your parts. See what the rig costs.</h1>
+  </header>
+  <p id="message" role="status" hidden></p>
+  <main>
+    <section>
+      <div class="bar">
+        <input id="search" type="search" placeholder="Search by name" aria-label="Search by name">
+        <select id="filter" aria-label="Filter by category"></select>
+      </div>
+      <ul id="list"></ul>
+    </section>
+    <aside>
+      <div class="panel">
+        <h2>Your build</h2>
+        <dl id="slots"></dl>
+        <p class="total">Total <output id="total"></output></p>
+      </div>
+      <form id="form" class="panel" novalidate>
+        <h2 id="formTitle">Add a part</h2>
+        <label>Name <input name="name"></label>
+        <label>Category <select name="category"></select></label>
+        <label>Price, ₸ <input name="price" type="number"></label>
+        <button>Save part</button>
+        <button type="button" id="cancel" class="ghost" hidden>Cancel editing</button>
+      </form>
+    </aside>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
