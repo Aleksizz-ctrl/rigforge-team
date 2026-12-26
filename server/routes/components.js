@@ -1,8 +1,9 @@
-// ЗАГЛУШКА: участник 2 заменит этот файл, участник 3 добавит POST, PUT, DELETE
-const { Router } = require('express');
+import { Router } from 'express';
 
 const router = Router();
 
-router.get('/', (req, res) => res.json([]));
+router.get('/', (req, res) => {
+  res.json([]);
+});
 
-module.exports = router;
+export default router;
