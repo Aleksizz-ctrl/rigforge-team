@@ -67,4 +67,4 @@ To reproduce a 400, enter a negative price and save the part. To reproduce a 404
 
 - Aleksizz-ctrl — browser client and initial server setup
 - asadigamr132 — original component model, request validation and API routes
-- dancho-55 (Git name: Java) — write controllers, model refactoring, validation checks and API tests (AI-assisted)
+- dancho-55  — write controllers, model refactoring, validation checks and API tests (AI-assisted)
