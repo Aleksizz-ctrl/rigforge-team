@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser. The development server restarts after file changes. Run `npm start` for normal startup or `PORT=4000 npm start` to switch ports on macOS or Linux. From the server directory, run `node --test` to check the write endpoints on a temporary port.
+Open http://localhost:3000 in your browser. The development server restarts after file changes. Run `npm start` for normal startup or `PORT=4000 npm start` to switch ports on macOS or Linux. From the server directory, run `npm test` to check the API and client assets on a temporary port.
 
 ## API
 
@@ -48,16 +48,23 @@ The response has status 200 OK and this JSON body:
 ## Structure
 
 - `client/` contains the page, styles and browser code that calls the server with fetch.
-- `server/app.js` configures Express, static files, API routes and JSON error handlers.
-- `server/server.js` reads PORT and starts listening.
-- `server/routes/` defines URL patterns, GET handlers and middleware for each route.
-- `server/controllers/` handles creation, replacement and deletion of components.
-- `server/models/` stores the component array and implements catalog operations.
-- `server/middleware/` logs requests and validates IDs and request bodies.
-- `server/test/` checks HTTP responses and the catalog after writes.
+- `server/src/` contains the Express application and its entry point.
+- `server/src/app.js` configures Express, static files, API routes and JSON error handlers.
+- `server/src/server.js` reads PORT and starts listening.
+- `server/src/routes/` connects each HTTP method and path to its middleware and controller.
+- `server/src/controllers/` filters and retrieves components, handles writes and sends HTTP responses.
+- `server/src/models/` stores the component array and implements catalog operations.
+- `server/src/middleware/` logs requests and validates IDs and request bodies.
+- `server/test/` covers filters, ID checks, writes, JSON errors and static file serving.
+
+## Request flow
+
+When a user saves an edit, the browser sends `PUT /api/components/1`. The logger starts timing the request, the JSON parser reads the body, and the router selects the ID and body validators. The controller calls the model with the validated data. The model replaces the part in the array and the controller returns the updated record. The browser then refreshes the list.
+
+To reproduce a 400, enter a negative price and save the part. To reproduce a 404, open the catalog in two tabs, delete a part in the first tab and click Edit on the same part in the second tab without refreshing. Both messages appear above the list.
 
 ## Team
 
 - Aleksizz-ctrl — browser client and initial server setup
 - asadigamr132 — original component model, request validation and API routes
-- Java — write controllers, model refactoring, validation checks and API tests (AI-assisted)
+- dancho-55 (Git name: Java) — write controllers, model refactoring, validation checks and API tests (AI-assisted)
