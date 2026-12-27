@@ -1,33 +1,20 @@
 import { Router } from 'express';
-import { getAllComponents, getComponentById } from '../models/components.js';
-import { createComponent, updateComponent, deleteComponent } from '../controllers/components.js';
+import {
+  listComponents,
+  getComponent,
+  createComponent,
+  updateComponent,
+  deleteComponent
+} from '../controllers/components.js';
 import validateId from '../middleware/validateId.js';
 import validateComponent from '../middleware/validateComponent.js';
 
 const router = Router();
 
-// GET /api/components?search=ryzen&category=cpu
-router.get('/', (req, res) => {
-  const { search = '', category = '' } = req.query;
-  if (typeof search !== 'string' || typeof category !== 'string') {
-    return res.status(400).json({
-      message: 'Search and category query parameters must be strings.'
-    });
-  }
-  res.json(getAllComponents({ search, category }));
-});
-
+router.get('/', listComponents);
+router.get('/:id', validateId, getComponent);
 router.post('/', validateComponent, createComponent);
-
-// GET /api/components/:id
-router.get('/:id', validateId, (req, res) => {
-  const component = getComponentById(req.componentId);
-  if (!component) return res.status(404).json({ message: 'Component not found.' });
-  res.json(component);
-});
-
 router.put('/:id', validateId, validateComponent, updateComponent);
-
 router.delete('/:id', validateId, deleteComponent);
 
 export default router;
