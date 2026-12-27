@@ -10,3 +10,10 @@ export function updateComponent(req, res) {
   if (!component) return res.status(404).json({ message: 'Component not found.' });
   res.status(200).json(component);
 }
+
+export function deleteComponent(req, res) {
+  if (!model.deleteComponent(req.componentId)) {
+    return res.status(404).json({ message: 'Component not found.' });
+  }
+  res.status(204).end();
+}

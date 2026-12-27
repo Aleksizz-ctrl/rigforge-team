@@ -1,10 +1,6 @@
 import { Router } from 'express';
-import {
-  getAllComponents,
-  getComponentById,
-  deleteComponent
-} from '../models/components.js';
-import { createComponent, updateComponent } from '../controllers/components.js';
+import { getAllComponents, getComponentById } from '../models/components.js';
+import { createComponent, updateComponent, deleteComponent } from '../controllers/components.js';
 import validateId from '../middleware/validateId.js';
 import validateComponent from '../middleware/validateComponent.js';
 
@@ -32,12 +28,5 @@ router.get('/:id', validateId, (req, res) => {
 
 router.put('/:id', validateId, validateComponent, updateComponent);
 
-// DELETE /api/components/:id
-router.delete('/:id', validateId, (req, res) => {
-  if (!deleteComponent(req.componentId)) {
-    return res.status(404).json({ message: 'Component not found.' });
-  }
-  res.status(204).end();
-});
-
+router.delete('/:id', validateId, deleteComponent);
 export default router;

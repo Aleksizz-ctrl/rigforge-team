@@ -40,3 +40,14 @@ test('PUT replaces all editable fields and preserves the URL ID', async t => {
   assert.deepEqual(await (await request('GET', path)).json(), expected);
   assert.equal((await request('PUT', '/999999', part)).status, 404);
 });
+
+test('DELETE returns an empty 204 and subsequent requests see a missing component', async t => {
+  const request = await start(t);
+  const created = await (await request('POST', '', part)).json();
+  const path = '/' + created.id;
+  const response = await request('DELETE', path);
+  assert.equal(response.status, 204);
+  assert.equal(await response.text(), '');
+  assert.equal((await request('GET', path)).status, 404);
+  assert.equal((await request('DELETE', path)).status, 404);
+});
