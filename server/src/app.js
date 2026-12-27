@@ -6,10 +6,10 @@ import componentsRouter from './routes/components.js';
 
 const app = express();
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-const clientDirectory = path.resolve(currentDirectory, '../client');
+const clientDirectory = path.resolve(currentDirectory, '../../client');
 
-app.use(express.json());
 app.use(logger);
+app.use(express.json());
 app.use(express.static(clientDirectory));
 app.use('/api/components', componentsRouter);
 

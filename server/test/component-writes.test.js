@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import app from '../app.js';
+import app from '../src/app.js';
 
 const part = { name: 'Test CPU', category: 'cpu', price: 42000 };
 
