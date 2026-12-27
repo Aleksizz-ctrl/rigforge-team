@@ -29,4 +29,5 @@ router.get('/:id', validateId, (req, res) => {
 router.put('/:id', validateId, validateComponent, updateComponent);
 
 router.delete('/:id', validateId, deleteComponent);
+
 export default router;

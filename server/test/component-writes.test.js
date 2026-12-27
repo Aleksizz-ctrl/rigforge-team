@@ -51,3 +51,27 @@ test('DELETE returns an empty 204 and subsequent requests see a missing componen
   assert.equal((await request('GET', path)).status, 404);
   assert.equal((await request('DELETE', path)).status, 404);
 });
+
+test('POST and PUT reject invalid bodies without changing the catalog', async t => {
+  const request = await start(t);
+  const initial = await (await request('GET')).json();
+  const invalidBodies = [
+    undefined, [], {}, { name: 'CPU', category: 'cpu' },
+    { ...part, name: '  ' }, { ...part, name: 42 },
+    { ...part, category: 'unknown' }, { ...part, category: 1 },
+    { ...part, price: '10' }, { ...part, price: -1 }
+  ];
+
+  for (const [method, path] of [['POST', ''], ['PUT', '/1']]) {
+    for (const body of invalidBodies) {
+      const response = await request(method, path, body);
+      assert.equal(response.status, 400);
+      assert.ok((await response.json()).message);
+    }
+  }
+
+  for (const method of ['PUT', 'DELETE']) {
+    assert.equal((await request(method, '/abc', part)).status, 400);
+  }
+  assert.deepEqual(await (await request('GET')).json(), initial);
+});
