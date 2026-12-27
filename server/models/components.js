@@ -31,10 +31,10 @@ export function createComponent({ name, category, price }) {
   return component;
 }
 
-export function updateComponent(id, data) {
+export function updateComponent(id, { name, category, price }) {
   const index = components.findIndex((component) => component.id === id);
   if (index === -1) return null;
-  components[index] = { ...components[index], ...data, id };
+  components[index] = { id, name, category, price };
   return components[index];
 }
 

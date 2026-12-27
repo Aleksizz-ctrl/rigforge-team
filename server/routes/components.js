@@ -2,10 +2,9 @@ import { Router } from 'express';
 import {
   getAllComponents,
   getComponentById,
-  updateComponent,
   deleteComponent
 } from '../models/components.js';
-import { createComponent } from '../controllers/components.js';
+import { createComponent, updateComponent } from '../controllers/components.js';
 import validateId from '../middleware/validateId.js';
 import validateComponent from '../middleware/validateComponent.js';
 
@@ -31,12 +30,7 @@ router.get('/:id', validateId, (req, res) => {
   res.json(component);
 });
 
-// PUT /api/components/:id
-router.put('/:id', validateId, validateComponent, (req, res) => {
-  const component = updateComponent(req.componentId, req.validatedComponent);
-  if (!component) return res.status(404).json({ message: 'Component not found.' });
-  res.json(component);
-});
+router.put('/:id', validateId, validateComponent, updateComponent);
 
 // DELETE /api/components/:id
 router.delete('/:id', validateId, (req, res) => {

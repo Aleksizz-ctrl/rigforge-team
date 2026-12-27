@@ -27,3 +27,16 @@ test('POST creates a component, trims its name and assigns its own ID', async t 
   const saved = await request('GET', '/' + created.id);
   assert.deepEqual(await saved.json(), created);
 });
+
+test('PUT replaces all editable fields and preserves the URL ID', async t => {
+  const request = await start(t);
+  const created = await (await request('POST', '', part)).json();
+  const path = '/' + created.id;
+  const replacement = { name: 'Test RAM', price: 9200, category: 'ram' };
+  const response = await request('PUT', path, { ...replacement, id: 1 });
+  assert.equal(response.status, 200);
+  const expected = { id: created.id, ...replacement };
+  assert.deepEqual(await response.json(), expected);
+  assert.deepEqual(await (await request('GET', path)).json(), expected);
+  assert.equal((await request('PUT', '/999999', part)).status, 404);
+});
