@@ -25,8 +25,8 @@ export function getComponentById(id) {
   return components.find((component) => component.id === id) ?? null;
 }
 
-export function createComponent(data) {
-  const component = { id: nextId++, ...data };
+export function createComponent({ name, category, price }) {
+  const component = { id: nextId++, name, category, price };
   components.push(component);
   return component;
 }

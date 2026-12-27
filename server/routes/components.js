@@ -2,10 +2,10 @@ import { Router } from 'express';
 import {
   getAllComponents,
   getComponentById,
-  createComponent,
   updateComponent,
   deleteComponent
 } from '../models/components.js';
+import { createComponent } from '../controllers/components.js';
 import validateId from '../middleware/validateId.js';
 import validateComponent from '../middleware/validateComponent.js';
 
@@ -22,10 +22,7 @@ router.get('/', (req, res) => {
   res.json(getAllComponents({ search, category }));
 });
 
-// POST /api/components
-router.post('/', validateComponent, (req, res) => {
-  res.status(201).json(createComponent(req.validatedComponent));
-});
+router.post('/', validateComponent, createComponent);
 
 // GET /api/components/:id
 router.get('/:id', validateId, (req, res) => {
