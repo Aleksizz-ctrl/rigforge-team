@@ -5,11 +5,12 @@ import app from '../src/app.js';
 
 const part = { name: 'Test CPU', category: 'cpu', price: 42000 };
 
-async function start(t) {
+async function start(t, basePath = '/api/components') {
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
   t.after(() => server.close());
-  const url = 'http://127.0.0.1:' + server.address().port + '/api/components';
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  const url = origin + basePath;
   return (method, path = '', body) => fetch(url + path, {
     method,
     headers: { 'Content-Type': 'application/json' },
@@ -74,4 +75,45 @@ test('POST and PUT reject invalid bodies without changing the catalog', async t 
     assert.equal((await request(method, '/abc', part)).status, 400);
   }
   assert.deepEqual(await (await request('GET')).json(), initial);
+});
+
+test('GET filters by both category and case-insensitive name', async t => {
+  const request = await start(t);
+  const response = await request('GET', '?search=RYZEN&category=cpu');
+  assert.equal(response.status, 200);
+  const results = await response.json();
+  assert.ok(results.length > 0);
+  assert.ok(results.every(item => item.category === 'cpu' && /ryzen/i.test(item.name)));
+  assert.deepEqual(await (await request('GET', '?search=ryzen&category=gpu')).json(), []);
+  for (const query of ['?search=a&search=b', '?category=cpu&category=gpu']) {
+    const invalid = await request('GET', query);
+    assert.equal(invalid.status, 400);
+    assert.ok((await invalid.json()).message);
+  }
+});
+
+test('GET by ID distinguishes invalid IDs, absent records and unknown routes', async t => {
+  const request = await start(t);
+  const item = await request('GET', '/1');
+  assert.equal(item.status, 200);
+  assert.equal((await item.json()).id, 1);
+  for (const [path, status] of [['/0', 400], ['/abc', 400], ['/1.5', 400],
+    ['/999999', 404], ['/1/details', 404]]) {
+    const response = await request('GET', path);
+    assert.equal(response.status, status);
+    assert.match(response.headers.get('content-type'), /application\/json/);
+    const body = await response.json();
+    assert.ok(body.message);
+    assert.ok(!('stack' in body));
+  }
+});
+
+test('Express serves the browser entry point and its assets', async t => {
+  const request = await start(t, '');
+  for (const [file, type] of [['/', 'text/html'], ['/app.js', 'javascript'], ['/styles.css', 'text/css']]) {
+    const response = await request('GET', file);
+    assert.equal(response.status, 200);
+    assert.ok(response.headers.get('content-type').includes(type));
+    assert.ok((await response.text()).length > 0);
+  }
 });
