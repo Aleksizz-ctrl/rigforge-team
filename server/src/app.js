@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import logger from './middleware/logger.js';
 import componentsRouter from './routes/components.js';
+import exchangeRateRouter from './routes/exchangeRate.js';
 
 const app = express();
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -12,6 +13,7 @@ app.use(logger);
 app.use(express.json());
 app.use(express.static(clientDirectory));
 app.use('/api/components', componentsRouter);
+app.use('/api/exchange-rate', exchangeRateRouter);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found.' });
