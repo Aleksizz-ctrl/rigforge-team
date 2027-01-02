@@ -1,41 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RigForge: plan your PC build</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RigForge: plan your PC build</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <strong class="logo">RigForge</strong>
-    <h1>Pick your parts. See what the rig costs.</h1>
-  </header>
-  <p id="message" role="status" hidden></p>
-  <main>
-    <section>
-      <div class="bar">
-        <input id="search" type="search" placeholder="Search by name" aria-label="Search by name">
-        <select id="filter" aria-label="Filter by category"></select>
-      </div>
-      <ul id="list"></ul>
-    </section>
-    <aside>
-      <div class="panel">
-        <h2>Your build</h2>
-        <dl id="slots"></dl>
-        <p class="total">Total <output id="total"></output></p>
-      </div>
-      <form id="form" class="panel" novalidate>
-        <h2 id="formTitle">Add a part</h2>
-        <label>Name <input name="name"></label>
-        <label>Category <select name="category"></select></label>
-        <label>Price, ₸ <input name="price" type="number"></label>
-        <button>Save part</button>
-        <button type="button" id="cancel" class="ghost" hidden>Cancel editing</button>
-      </form>
-    </aside>
-  </main>
-  <script type="module" src="app.js"></script>
-</body>
-</html>
+<header><div class="wrap line">
+<strong class="brand"><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#305cf4" d="M1 9 17 0l16 9-16 9zM1 12l14 8v16L1 28zm32 0-15 8v7l15-8zm0 11-15 8v5l15-8z"/></svg>RigForge</strong>
+<div id="rate">KZT · ₸</div>
+</div></header>
+<main class="wrap">
+<div class="line intro"><div><h1>Parts catalog</h1><p>Pick your parts. See what the rig costs.</p></div>
+<button id="new" disabled>＋ Add part</button></div>
+<p id="message" role="alert" hidden></p>
+<div class="layout">
+<section aria-label="Catalog">
+<div class="tools"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="Search components" aria-label="Search components"></label>
+<select id="filter" aria-label="Filter by category"><option value="">All categories</option></select></div>
+<ul id="list" aria-live="polite"></ul>
+<nav class="line"><span id="pageInfo"></span><div><button id="prev" class="plain" disabled>← Prev</button> <button id="next" class="plain" disabled>Next →</button></div></nav>
+</section>
+<aside><div class="line"><h2>Your build</h2><button class="link" id="clear" disabled>Clear</button></div>
+<p id="count"></p><div id="progress"></div>
+<dl id="slots"></dl>
+<div class="summary"><div class="line">Estimated total<strong id="total">0 ₸</strong></div><div id="usd"></div></div>
+</aside>
+</div>
+</main>
+<dialog id="editor" aria-labelledby="title">
+<form id="form">
+<h2 id="title">Add a part</h2>
+<label>Name<input name="name" required maxlength="200" autofocus></label>
+<label>Category<select name="category" required></select></label>
+<label id="maker">Manufacturer<select name="manufacturer"></select></label>
+<label>Price in KZT<input name="price" type="number" min="0" step="0.01" required></label>
+<p id="error" role="alert"></p>
+<div class="line"><button type="button" class="plain" id="cancel">Cancel</button><button id="save">Save part</button></div>
+</form></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
